@@ -119,8 +119,12 @@ print('part 2 amount of intervals:', len(result))
 print('part 2:', sum(bb - aa for aa, bb in result))
 
 # with new_merge
-# part 2 amount of intervals: 185032
-# part 2: 242697312383376  -> -> ->  TOO HIGH!
+# part 2 amount of intervals: 185_032
+# part 2:       242_697_312_383_376  -> -> ->  TOO HIGH!
+# right answer: 242_697_312_013_440
+# i have exactly 369_936 too many
+# right answer / my number of intervals: 1_311_650_484 per interval
+# so i have more than one wrong num per interval, or a bunch of fully wrong intervals
 
 # theory: i'm missing some bizarre case in the merge, therefore
 # keeping same number in more than one interval. but what?
