@@ -7,7 +7,6 @@ to do:
 - [x] day 9 part 2 | Very slow, fix
 - [ ] day 10 part 1
 - [ ] day 10 part 1
-- [ ] day 11 part 2 | WIP
 - [ ] day 12 part 1
 - [ ] day 12 part 2
 
