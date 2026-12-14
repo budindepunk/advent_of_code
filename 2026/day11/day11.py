@@ -42,10 +42,10 @@ def part2(reversed_instructions, options):
             if len(step) == 9:
                 a = int(step[-1])
                 if step[-2] == '<':
-                    new_ops.add((new_start, min(new_end, a + 1)))
+                    new_ops.add((new_start, min(new_end, a)))
                     new_ops.add((max(a, start), end))
                 if step[-2] == '>':
-                    new_ops.add((max(a, new_start), new_end))
+                    new_ops.add((max(a + 1, new_start), new_end))
                     new_ops.add((start, min(end, a + 1)))
             else:
                 new_ops.add((new_start, new_end))
@@ -53,10 +53,6 @@ def part2(reversed_instructions, options):
         new_ops = new_merge(list(sorted(new_ops))) # i can do it always. doesnt matter
         options = new_ops
     return options # intervals, not merged
-
-##################################
-###        CHECK THIS         ####
-##################################
 
 def compare(i, j):
     # sorted by first coord
@@ -82,49 +78,26 @@ def new_merge(intervals):
         i = curr
         if (i + 1 > len(intervals) - 1):
             break
-        # print('here looking at i =', i)
-        # print('comparing', intervals[i], 'and', intervals[i+1])
         # compare each with the next one
         c = compare(intervals[i], intervals[i+1])
         if not c:
-            # done.append(intervals[i])
-            # they both stay. move on
+            # they both stay. move on.
             curr += 1
         elif c == 1:
-            # done.append(intervals[i])
-            # skip the next one (j), it was eaten. how to skip it?
-            # print('  ->', intervals[i+1], 'is removed')
-            intervals.remove(intervals[i+1])
-            # curr += 1
+            # skip the next one (j), it was eaten.
+            intervals = intervals[:i + 1] + intervals[i + 2:]
         elif c == 2:
-            # append nothing, j contains i and i is discarded
-            # print('  ->', intervals[i], 'is removed')
-            intervals.remove(intervals[i])
-            # curr += 1
+            # j contains i and i is discarded
+            intervals = intervals[:i] + intervals[i + 1:]
         elif c == 3:
             # they are fused
-            # print('  ->', (intervals[i][0], intervals[i+1][1]), 'is added')
-            # print('  ->', intervals[i + 1], 'is removed')
             intervals[i] = (intervals[i][0], intervals[i + 1][1])
-            intervals.remove(intervals[i + 1])
+            intervals = intervals[:i + 1] + intervals[i + 2:]
 
-            # don't skip anything, check again
     return intervals
 
 reversed_instructions = list(reversed(instructions))
 options = set()
 options.add((2026, 2027))
 result = part2(reversed_instructions, options)
-print('part 2 amount of intervals:', len(result))
 print('part 2:', sum(bb - aa for aa, bb in result))
-
-# with new_merge
-# part 2 amount of intervals: 185_032
-# part 2:       242_697_312_383_376  -> -> ->  TOO HIGH!
-# right answer: 242_697_312_013_440
-# i have exactly 369_936 too many
-# right answer / my number of intervals: 1_311_650_484 per interval
-# so i have more than one wrong num per interval, or a bunch of fully wrong intervals
-
-# theory: i'm missing some bizarre case in the merge, therefore
-# keeping same number in more than one interval. but what?
